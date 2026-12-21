@@ -17,6 +17,10 @@ const BUILD_TIME_ONLY = new Map([
   ['micromatch', 'metro file watcher'],
   ['uuid', 'xcode project parser used by config plugins'],
   ['xcode', 'iOS prebuild config plugins'],
+  // GHSA-rwwr-mcmf-whxp (plist < 5.0.1, binary plist recursion), added 2026-12-22. Reached only via
+  // @expo/config-plugins -> xcode 4.0.0 -> simple-plist 1.3.1 (needs plist ^3); no fixed 3.x exists and
+  // the latest Expo SDK 58 config-plugins still pins this chain. Build-time iOS prebuild only.
+  ['plist', 'xcode project parser (simple-plist) used by config plugins'],
 ]);
 
 // Individual install paths reviewed as build-time only (the same package elsewhere still blocks).
